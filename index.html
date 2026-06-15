@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="경돼 10K">
+<title>경돼 10K · 39분 프로젝트</title>
+<style>
+/* ═══════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════ */
+:root {
+  --bg:       #0a0a0f;
+  --s1:       #13131a;
+  --s2:       #1c1c26;
+  --s3:       #252532;
+  --border:   #2a2a3a;
+  --lime:     #c8f135;
+  --blue:     #5b8aff;
+  --orange:   #ff6b35;
+  --red:      #ff4757;
+  --green:    #2ecc71;
+  --gold:     #ffd700;
+  --t1:       #f0f0f8;
+  --t2:       #9898b0;
+  --t3:       #5a5a72;
+  --r:        14px;
+  --r-sm:     8px;
+  --mono:     'SF Mono','Fira Code',monospace;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ═══════════════════════════════════════
+   RESET
+═══════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { font-size:16px; height:100%; }
+body {
+  font-family:-apple-system,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  background:var(--bg); color:var(--t1);
+  min-height:100vh; max-width:430px; margin:0 auto;
+  overflow-x:hidden; position:relative;
+}
+button { font-family:inherit; cursor:pointer; }
+input, select, textarea { font-family:inherit; }
+
+/* ═══════════════════════════════════════
+   SCREENS
+═══════════════════════════════════════ */
+.screen { display:none; min-height:100vh; padding-bottom:calc(72px + var(--safe-bottom)); }
+.screen.active { display:block; }
+
+/* ═══════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════ */
+.nav {
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:430px;
+  background:rgba(10,10,15,0.96);
+  backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+  border-top:1px solid var(--border);
+  display:flex; justify-content:space-around;
+  padding:10px 0 calc(10px + var(--safe-bottom));
+  z-index:200;
+}
+.nav-btn {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:none; border:none;
+  color:var(--t3); font-size:10px; letter-spacing:.4px;
+  padding:4px 20px; transition:color .2s;
+}
+.nav-btn svg { width:22px; height:22px; stroke-width:1.8; }
+.nav-btn.on { color:var(--lime); }
+
+/* ═══════════════════════════════════════
+   ── HOME ──
+═══════════════════════════════════════ */
+.hero {
+  background:linear-gradient(155deg,#0d1a00 0%,var(--bg) 65%);
+  padding:54px 20px 24px; position:relative; overflow:hidden;
+}
+.hero::after {
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:260px; height:260px;
+  background:radial-gradient(circle,rgba(200,241,53,.07) 0%,transparent 70%);
+  border-radius:50%; pointer-events:none;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(200,241,53,.1); border:1px solid rgba(200,241,53,.25);
+  border-radius:20px; padding:5px 12px;
+  font-size:11px; color:var(--lime); font-weight:600; letter-spacing:1px;
+  margin-bottom:14px;
+}
+.hero-title { font-size:28px; font-weight:900; line-height:1.15; letter-spacing:-.5px; }
+.hero-title span { color:var(--lime); }
+.hero-sub { color:var(--t2); font-size:13px; margin-top:6px; }
+.dday-row { display:flex; gap:10px; margin-top:20px; }
+.dday-card {
+  flex:1; background:var(--s2); border:1px solid var(--border);
+  border-radius:var(--r); padding:14px 12px;
+}
+.dday-lbl { font-size:10px; color:var(--t3); letter-spacing:1px; text-transform:uppercase; }
+.dday-val { font-size:30px; font-weight:900; color:var(--lime); font-family:var(--mono); line-height:1.1; margin-top:2px; }
+.dday-hint { font-size:11px; color:var(--t2); margin-top:2px; }
+
+/* Quote */
+.quote-block {
+  margin:16px 16px 0;
+  background:linear-gradient(135deg,rgba(200,241,53,.05),rgba(91,138,255,.04));
+  border:1px solid rgba(200,241,53,.16); border-left:3px solid var(--lime);
+  border-radius:var(--r); padding:14px 16px;
+}
+.quote-text {
+  font-size:12.5px; color:var(--t2); line-height:1.65; font-style:italic;
+}
+.quote-text em { color:var(--lime); font-style:normal; font-weight:700; }
+.quote-author { font-size:10px; color:var(--t3); margin-top:8px; letter-spacing:.8px; text-transform:uppercase; }
+
+/* Home progress */
+.hpb { margin:16px 16px 0; }
+.hpb-top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10px; }
+.hpb-lbl { font-size:11px; color:var(--t3); letter-spacing:1px; text-transform:uppercase; }
+.hpb-sub { font-size:11px; color:var(--t3); margin-top:2px; }
+.hpb-pct-wrap { text-align:right; }
+.hpb-pct { font-size:30px; font-weight:900; font-family:var(--mono); color:var(--lime); line-height:1; }
+.hpb-pct-u { font-size:14px; color:var(--t2); }
+.hpb-track { height:8px; background:var(--s3); border-radius:4px; overflow:hidden; margin-bottom:10px; }
+.hpb-fill {
+  height:100%; border-radius:4px;
+  background:linear-gradient(90deg,var(--blue),var(--lime));
+  transition:width .7s cubic-bezier(.4,0,.2,1); position:relative;
+}
+.hpb-fill::after {
+  content:''; position:absolute; right:0; top:0; bottom:0; width:3px;
+  background:#fff; opacity:.55; border-radius:2px;
+}
+.hpb-stats { display:flex; gap:8px; }
+.hpb-stat {
+  flex:1; background:var(--s1); border:1px solid var(--border);
+  border-radius:10px; padding:10px 8px 8px;
+}
+.hpb-stat-v { font-size:20px; font-weight:900; font-family:var(--mono); }
+.hpb-stat-l { font-size:10px; color:var(--t3); margin-top:1px; }
+.hpb-stat.g .hpb-stat-v { color:var(--green); }
+.hpb-stat.b .hpb-stat-v { color:var(--blue); }
+.hpb-stat.y .hpb-stat-v { color:var(--gold); }
+
+/* Section */
+.sec-hd { padding:20px 20px 10px; display:flex; justify-content:space-between; align-items:center; }
+.sec-ttl { font-size:11px; font-weight:700; color:var(--t2); letter-spacing:1.5px; text-transform:uppercase; }
+
+/* Week list */
+.wk-list { padding:0 16px; display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
+.wk-card {
+  background:var(--s1); border:1px solid var(--border);
+  border-radius:var(--r); padding:13px 14px;
+  display:flex; align-items:center; gap:12px;
+  cursor:pointer; transition:border-color .2s, background .15s;
+  -webkit-user-select:none; user-select:none;
+}
+.wk-card:active { background:var(--s2); }
+.wk-card.wk-cur  { border-color:rgba(200,241,53,.4); background:rgba(200,241,53,.03); }
+.wk-card.wk-done { border-color:rgba(46,204,113,.3); }
+.wk-card.wk-rec  { border-color:rgba(91,138,255,.3); background:rgba(91,138,255,.02); }
+.wk-card.wk-tap  { border-color:rgba(255,215,0,.3); background:rgba(255,215,0,.02); }
+
+/* Ring on each week card */
+.ring-w { position:relative; width:46px; height:46px; flex-shrink:0; }
+.ring-w svg { position:absolute; inset:0; transform:rotate(-90deg); overflow:visible; }
+.ring-bg { fill:none; stroke:var(--s3); stroke-width:3.5; }
+.ring-fg { fill:none; stroke-width:3.5; stroke-linecap:round; transition:stroke-dashoffset .6s ease; }
+.ring-lbl {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:11px; font-weight:800;
+}
+.wk-info { flex:1; min-width:0; }
+.wk-name { font-size:14px; font-weight:700; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.wk-dates { font-size:11px; color:var(--t3); margin-top:2px; }
+.wk-meta { font-size:11px; color:var(--t2); margin-top:3px; display:flex; align-items:center; gap:6px; }
+.mini-bar-wrap { margin-top:6px; height:3px; background:var(--s3); border-radius:2px; overflow:hidden; }
+.mini-bar { height:100%; border-radius:2px; transition:width .5s; }
+.wk-tag {
+  font-size:9px; font-weight:700; letter-spacing:1px;
+  padding:2px 6px; border-radius:4px; text-transform:uppercase; flex-shrink:0;
+}
+.tag-cur  { background:rgba(200,241,53,.15); color:var(--lime); }
+.tag-rec  { background:rgba(91,138,255,.15); color:var(--blue); }
+.tag-tap  { background:rgba(255,215,0,.15); color:var(--gold); }
+.tag-race { background:rgba(255,107,53,.2); color:var(--orange); }
+.tag-shp  { background:rgba(255,71,87,.15); color:var(--red); }
+.chv { color:var(--t3); flex-shrink:0; }
+
+/* ═══════════════════════════════════════
+   ── DETAIL ──
+═══════════════════════════════════════ */
+.detail-hd {
+  padding:54px 20px 18px;
+  background:linear-gradient(155deg,#0d1a00,var(--bg) 70%);
+  position:relative;
+}
+.back-btn {
+  position:absolute; top:14px; left:16px;
+  background:var(--s2); border:1px solid var(--border);
+  border-radius:20px; padding:6px 14px 6px 10px;
+  display:flex; align-items:center; gap:5px;
+  color:var(--t2); font-size:13px; font-weight:600;
+}
+.back-btn svg { width:16px; height:16px; stroke-width:2.5; }
+.detail-wbadge { font-size:11px; color:var(--lime); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:3px; }
+.detail-ttl { font-size:22px; font-weight:800; }
+.detail-meta { font-size:12px; color:var(--t2); margin-top:3px; }
+.detail-km-chip {
+  display:inline-flex; align-items:baseline; gap:3px;
+  background:rgba(200,241,53,.1); border:1px solid rgba(200,241,53,.2);
+  border-radius:8px; padding:5px 12px; margin-top:10px;
+}
+.detail-km-v { font-size:20px; font-weight:900; color:var(--lime); font-family:var(--mono); }
+.detail-km-u { font-size:11px; color:var(--t2); }
+
+/* Week progress bar in detail header */
+.detail-wk-prog { margin:12px 0 0; }
+.dwp-row { display:flex; justify-content:space-between; font-size:11px; color:var(--t3); margin-bottom:5px; }
+.dwp-track { height:4px; background:var(--s3); border-radius:2px; overflow:hidden; }
+.dwp-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--blue),var(--lime)); transition:width .5s; }
+
+/* Sessions */
+.sess-list { padding:12px 16px 0; display:flex; flex-direction:column; gap:8px; }
+.sess-card { background:var(--s1); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; }
+.sess-hd {
+  padding:12px 14px; display:flex; align-items:center; gap:11px;
+  cursor:pointer; transition:background .15s;
+}
+.sess-hd:active { background:var(--s2); }
+.day-badge {
+  width:40px; height:40px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; flex-shrink:0; letter-spacing:-.3px;
+}
+.d-mon { background:rgba(152,152,176,.12); color:var(--t2); }
+.d-tue { background:rgba(91,138,255,.15); color:var(--blue); }
+.d-wed { background:rgba(152,152,176,.12); color:var(--t2); }
+.d-thu { background:rgba(91,138,255,.10); color:#7ea8ff; }
+.d-fri { background:rgba(152,152,176,.12); color:var(--t2); }
+.d-sat { background:rgba(200,241,53,.15); color:var(--lime); }
+.d-sun { background:rgba(255,107,53,.15); color:var(--orange); }
+.d-race { background:rgba(255,71,87,.2); color:var(--red); }
+
+.sess-info { flex:1; min-width:0; }
+.sess-type { font-size:13px; font-weight:700; }
+.sess-dist { font-size:12px; color:var(--t2); margin-top:2px; }
+.dbadge {
+  font-size:9px; font-weight:800; letter-spacing:1px;
+  padding:2px 6px; border-radius:4px; text-transform:uppercase;
+  background:rgba(200,241,53,.15); color:var(--lime); margin-left:5px;
+}
+.ebadge {
+  font-size:9px; font-weight:700; padding:2px 6px; border-radius:4px;
+  background:rgba(152,152,176,.1); color:var(--t3); margin-left:5px;
+}
+.chk-circle {
+  width:28px; height:28px; border-radius:50%;
+  border:2px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; transition:all .2s;
+}
+.chk-circle.on { background:var(--green); border-color:var(--green); }
+.chk-icon { width:14px; height:14px; }
+.sess-chv { color:var(--t3); flex-shrink:0; transition:transform .2s; }
+.sess-card.open .sess-chv { transform:rotate(90deg); }
+
+.sess-body { display:none; padding:0 14px 14px; border-top:1px solid var(--border); }
+.sess-card.open .sess-body { display:block; }
+.sess-detail { font-size:13px; color:var(--t2); line-height:1.7; padding-top:12px; }
+.sess-detail strong { color:var(--t1); }
+.sess-chips { margin-top:8px; display:flex; flex-wrap:wrap; gap:5px; }
+.pace-chip {
+  display:inline-flex; align-items:center; gap:4px;
+  background:rgba(200,241,53,.08); border:1px solid rgba(200,241,53,.2);
+  border-radius:6px; padding:4px 9px;
+  font-size:12px; font-family:var(--mono); color:var(--lime);
+}
+.feel-chip {
+  display:inline-flex; align-items:center; gap:4px;
+  background:rgba(91,138,255,.08); border:1px solid rgba(91,138,255,.2);
+  border-radius:6px; padding:4px 9px; font-size:12px; color:var(--blue);
+}
+
+/* Notes */
+.notes-sec { padding:16px; margin-top:4px; }
+.notes-lbl { font-size:11px; color:var(--t3); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+.notes-ta {
+  width:100%; background:var(--s1); border:1px solid var(--border);
+  border-radius:var(--r-sm); color:var(--t1); font-size:14px;
+  padding:12px; resize:none; line-height:1.6; min-height:90px;
+  transition:border-color .2s;
+}
+.notes-ta:focus { outline:none; border-color:rgba(200,241,53,.4); }
+.notes-ta::placeholder { color:var(--t3); }
+.notes-btn {
+  margin-top:8px; width:100%;
+  background:var(--s2); border:1px solid var(--border);
+  color:var(--t2); border-radius:var(--r-sm);
+  padding:10px; font-size:13px; font-weight:600;
+  transition:all .2s;
+}
+.notes-btn:active { background:rgba(200,241,53,.1); color:var(--lime); }
+
+/* ═══════════════════════════════════════
+   ── PROGRESS ──
+═══════════════════════════════════════ */
+.prog-screen { padding:54px 16px calc(80px + var(--safe-bottom)); }
+.prog-hd { margin-bottom:18px; }
+.prog-ttl { font-size:24px; font-weight:800; }
+.prog-sub { font-size:13px; color:var(--t2); margin-top:4px; }
+
+/* Big ring card */
+.ring-card {
+  display:flex; align-items:center; gap:20px;
+  background:var(--s1); border:1px solid var(--border);
+  border-radius:var(--r); padding:20px; margin-bottom:12px;
+}
+.big-ring { position:relative; width:100px; height:100px; flex-shrink:0; }
+.big-ring svg { position:absolute; inset:0; transform:rotate(-90deg); }
+.br-bg { fill:none; stroke:var(--s3); stroke-width:8; }
+.br-fg { fill:none; stroke-width:8; stroke-linecap:round; transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1); }
+.br-center {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.br-pct { font-size:22px; font-weight:900; font-family:var(--mono); color:var(--lime); line-height:1; }
+.br-lbl { font-size:10px; color:var(--t3); margin-top:2px; }
+.ring-info { flex:1; }
+.ri-ttl { font-size:15px; font-weight:800; margin-bottom:10px; }
+.ri-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.ri-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.ri-lbl { font-size:12px; color:var(--t2); flex:1; }
+.ri-val { font-size:13px; font-weight:700; font-family:var(--mono); }
+
+/* Heatmap */
+.hm-card { background:var(--s1); border:1px solid var(--border); border-radius:var(--r); padding:16px; margin-bottom:12px; overflow:hidden; }
+.hm-ttl { font-size:11px; font-weight:700; color:var(--t2); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; }
+.hm-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.hm-scroll::-webkit-scrollbar { display:none; }
+.hm-grid { display:grid; min-width:max-content; gap:3px; }
+.hm-cell {
+  width:22px; height:22px; border-radius:4px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:8px; font-weight:700;
+}
+.hm-cell.key-done    { background:var(--lime); color:#000; }
+.hm-cell.easy-done   { background:var(--green); }
+.hm-cell.key-todo    { background:rgba(200,241,53,.1); border:1px solid rgba(200,241,53,.25); }
+.hm-cell.easy-todo   { background:var(--s3); }
+.hm-cell.empty       { background:transparent; }
+.hm-cell.hm-hdr      { background:transparent; font-size:8px; color:var(--t3); }
+.hm-legend { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+.hm-leg { display:flex; align-items:center; gap:5px; font-size:10px; color:var(--t3); }
+.hm-leg-dot { width:10px; height:10px; border-radius:3px; }
+
+/* Bar chart */
+.bar-card { background:var(--s1); border:1px solid var(--border); border-radius:var(--r); padding:16px; margin-bottom:12px; }
+.bar-ttl { font-size:11px; font-weight:700; color:var(--t2); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; }
+.bar-chart { display:flex; align-items:flex-end; gap:3px; height:80px; }
+.bar-w { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.bar { width:100%; border-radius:3px 3px 0 0; min-height:3px; }
+.bar.bn { background:var(--s3); }
+.bar.ba { background:linear-gradient(180deg,var(--lime),rgba(200,241,53,.4)); }
+.bar.br { background:var(--blue); opacity:.6; }
+.bar.bt { background:var(--gold); opacity:.7; }
+.bar.bd { background:var(--green); opacity:.85; }
+.bar-lbl { font-size:9px; color:var(--t3); }
+
+/* Pace tracker */
+.pace-card { background:var(--s1); border:1px solid var(--border); border-radius:var(--r); padding:16px; margin-bottom:12px; }
+.pace-ttl { font-size:11px; font-weight:700; color:var(--t2); letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; }
+.pt-row { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid var(--border); }
+.pt-row:last-child { border-bottom:none; }
+.pt-wk { font-size:12px; color:var(--t3); width:46px; }
+.pt-bar { flex:1; height:4px; background:var(--s3); border-radius:2px; overflow:hidden; }
+.pt-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--blue),var(--lime)); }
+.pt-val { font-size:12px; font-family:var(--mono); color:var(--lime); width:52px; text-align:right; }
+.pace-inp-row { display:flex; gap:7px; margin-top:12px; }
+.pace-inp, .pace-sel {
+  background:var(--s2); border:1px solid var(--border);
+  border-radius:var(--r-sm); color:var(--t1);
+  padding:9px 10px; font-size:13px;
+}
+.pace-inp { flex:1; font-family:var(--mono); }
+.pace-inp:focus, .pace-sel:focus { outline:none; border-color:rgba(200,241,53,.4); }
+.pace-sel { flex:.7; }
+.pace-add {
+  background:var(--lime); color:#000; border:none;
+  border-radius:var(--r-sm); padding:9px 14px;
+  font-size:13px; font-weight:800;
+}
+
+/* ═══════════════════════════════════════
+   ── GUIDE ──
+═══════════════════════════════════════ */
+.guide-screen { padding:54px 16px calc(80px + var(--safe-bottom)); }
+.race-hero-card {
+  background:linear-gradient(135deg,#0d1a00,#001a0d);
+  border:1px solid rgba(200,241,53,.3);
+  border-radius:var(--r); padding:22px; margin-bottom:16px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.race-hero-card::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(200,241,53,.05),transparent 70%);
+}
+.rhc-badge { font-size:11px; color:var(--lime); font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+.rhc-date { font-size:20px; font-weight:800; margin-bottom:4px; }
+.rhc-loc { font-size:13px; color:var(--t2); margin-bottom:14px; }
+.rhc-dday { font-size:56px; font-weight:900; font-family:var(--mono); color:var(--lime); line-height:1; }
+.rhc-dday-u { font-size:14px; color:var(--t2); font-weight:600; }
+.rhc-goal {
+  display:inline-flex; align-items:center; gap:6px; margin-top:14px;
+  background:rgba(200,241,53,.1); border:1px solid rgba(200,241,53,.25);
+  border-radius:8px; padding:6px 16px; font-size:14px; color:var(--lime); font-weight:800;
+}
+.guide-sec { margin-bottom:16px; }
+.guide-sec-ttl {
+  font-size:11px; font-weight:700; color:var(--t1); letter-spacing:1px;
+  text-transform:uppercase; margin-bottom:10px; padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.g-card { background:var(--s1); border:1px solid var(--border); border-radius:var(--r); padding:15px; margin-bottom:8px; }
+.g-card-ttl { font-size:13px; font-weight:700; margin-bottom:6px; }
+.g-card-ttl.lime   { color:var(--lime); }
+.g-card-ttl.blue   { color:var(--blue); }
+.g-card-ttl.orange { color:var(--orange); }
+.g-card-ttl.gold   { color:var(--gold); }
+.g-card-body { font-size:13px; color:var(--t2); line-height:1.65; }
+.pace-tbl { width:100%; border-collapse:collapse; font-size:12px; }
+.pace-tbl th { color:var(--t3); font-weight:600; text-align:left; padding:6px; border-bottom:1px solid var(--border); }
+.pace-tbl td { padding:7px 6px; border-bottom:1px solid rgba(255,255,255,.04); }
+.pace-tbl tr:last-child td { border-bottom:none; }
+.p-lime { color:var(--lime); font-family:var(--mono); font-weight:700; }
+.p-blue { color:var(--blue); font-family:var(--mono); }
+.p-or   { color:var(--orange); font-family:var(--mono); }
+.p-dim  { color:var(--t2); }
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+.toast {
+  position:fixed; bottom:calc(84px + var(--safe-bottom)); left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--s3); border:1px solid var(--border);
+  border-radius:20px; padding:9px 18px;
+  font-size:13px; color:var(--t1);
+  opacity:0; transition:all .3s; pointer-events:none; z-index:300; white-space:nowrap;
+}
+.toast.on { opacity:1; transform:translateX(-50%) translateY(0); }
+
+@media(min-width:431px){ body { box-shadow:0 0 80px rgba(0,0,0,.6); } }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="screen active" id="s-home">
+
+  <div class="hero">
+    <div class="hero-badge">🐷 Norwegian Method</div>
+    <div class="hero-title">경돼 10K<br><span>39분 프로젝트</span></div>
+    <div class="hero-sub">Andrew's 13주 훈련 플랜 · 2026.9.13</div>
+    <div class="dday-row">
+      <div class="dday-card">
+        <div class="dday-lbl">Race Day</div>
+        <div class="dday-val" id="hm-dday">–</div>
+        <div class="dday-hint">강화해변마라톤</div>
+      </div>
+      <div class="dday-card">
+        <div class="dday-lbl">현재 주차</div>
+        <div class="dday-val" id="hm-wk">–</div>
+        <div class="dday-hint" id="hm-wk-lbl">–</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">
+      "You can't pull the carrot from the ground to check if it's growing.<br>
+      <em>You have to believe in the process</em> and wait until it's proper and finished,<br>
+      and then you can check it."
+    </div>
+    <div class="quote-author">— Jakob Ingebrigtsen · 10K PB 27:27</div>
+  </div>
+
+  <div class="hpb">
+    <div class="hpb-top">
+      <div>
+        <div class="hpb-lbl">전체 훈련 진행률</div>
+        <div class="hpb-sub" id="hm-sess-txt">–</div>
+      </div>
+      <div class="hpb-pct-wrap">
+        <span class="hpb-pct" id="hm-pct">0</span><span class="hpb-pct-u">%</span>
+      </div>
+    </div>
+    <div class="hpb-track"><div class="hpb-fill" id="hm-bar" style="width:0%"></div></div>
+    <div class="hpb-stats">
+      <div class="hpb-stat g"><div class="hpb-stat-v" id="hm-done">0</div><div class="hpb-stat-l">완료 세션</div></div>
+      <div class="hpb-stat b"><div class="hpb-stat-v" id="hm-dbl">0</div><div class="hpb-stat-l">Double 완료</div></div>
+      <div class="hpb-stat y"><div class="hpb-stat-v" id="hm-wks">0</div><div class="hpb-stat-l">완료 주차</div></div>
+    </div>
+  </div>
+
+  <div class="sec-hd"><span class="sec-ttl">주차별 플랜</span></div>
+  <div class="wk-list" id="wk-list"></div>
+</div>
+
+<!-- ══════════ DETAIL ══════════ -->
+<div class="screen" id="s-detail" style="position:relative;">
+  <div class="detail-hd">
+    <button class="back-btn" id="back-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"/></svg>
+      플랜
+    </button>
+    <div class="detail-wbadge" id="dt-badge">WEEK 1</div>
+    <div class="detail-ttl" id="dt-title">–</div>
+    <div class="detail-meta" id="dt-meta">–</div>
+    <div class="detail-km-chip">
+      <span class="detail-km-v" id="dt-km">–</span>
+      <span class="detail-km-u">km / week</span>
+    </div>
+    <div class="detail-wk-prog">
+      <div class="dwp-row">
+        <span id="dt-prog-txt">0 / 0 세션</span>
+        <span id="dt-prog-pct" style="color:var(--lime);font-weight:700;">0%</span>
+      </div>
+      <div class="dwp-track"><div class="dwp-fill" id="dt-prog-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="sess-list" id="sess-list"></div>
+  <div class="notes-sec">
+    <div class="notes-lbl">📝 이번 주 메모</div>
+    <textarea class="notes-ta" id="notes-ta" placeholder="이번 주 컨디션, 페이스 느낌, 특이사항을 기록하세요..."></textarea>
+    <button class="notes-btn" id="notes-save">저장</button>
+  </div>
+</div>
+
+<!-- ══════════ PROGRESS ══════════ -->
+<div class="screen" id="s-progress">
+  <div class="prog-screen">
+    <div class="prog-hd">
+      <div class="prog-ttl">훈련 현황</div>
+      <div class="prog-sub">세션 완료 체크 기준 자동 집계</div>
+    </div>
+
+    <div class="ring-card">
+      <div class="big-ring">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <defs>
+            <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5b8aff"/>
+              <stop offset="100%" stop-color="#c8f135"/>
+            </linearGradient>
+          </defs>
+          <circle class="br-bg" cx="50" cy="50" r="42"/>
+          <circle class="br-fg" id="br-fg" cx="50" cy="50" r="42"
+            stroke="url(#rg)" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
+        </svg>
+        <div class="br-center">
+          <div class="br-pct" id="br-pct">0%</div>
+          <div class="br-lbl">완료</div>
+        </div>
+      </div>
+      <div class="ring-info">
+        <div class="ri-ttl">전체 진행률</div>
+        <div class="ri-row"><div class="ri-dot" style="background:var(--green)"></div><div class="ri-lbl">완료 세션</div><div class="ri-val" id="ri-done" style="color:var(--green)">–</div></div>
+        <div class="ri-row"><div class="ri-dot" style="background:var(--lime)"></div><div class="ri-lbl">Double 완료</div><div class="ri-val" id="ri-dbl" style="color:var(--lime)">–</div></div>
+        <div class="ri-row"><div class="ri-dot" style="background:var(--blue)"></div><div class="ri-lbl">누적 거리</div><div class="ri-val" id="ri-km" style="color:var(--blue)">–</div></div>
+        <div class="ri-row"><div class="ri-dot" style="background:var(--gold)"></div><div class="ri-lbl">완료 주차</div><div class="ri-val" id="ri-wks" style="color:var(--gold)">–</div></div>
+      </div>
+    </div>
+
+    <div class="hm-card">
+      <div class="hm-ttl">세션 히트맵 (요일 × 주차)</div>
+      <div class="hm-scroll"><div id="hm-grid"></div></div>
+      <div class="hm-legend">
+        <div class="hm-leg"><div class="hm-leg-dot" style="background:var(--lime)"></div>Key 완료</div>
+        <div class="hm-leg"><div class="hm-leg-dot" style="background:var(--green)"></div>Easy 완료</div>
+        <div class="hm-leg"><div class="hm-leg-dot" style="background:rgba(200,241,53,.15);border:1px solid rgba(200,241,53,.25)"></div>Key 미완료</div>
+        <div class="hm-leg"><div class="hm-leg-dot" style="background:var(--s3)"></div>미완료</div>
+      </div>
+    </div>
+
+    <div class="bar-card">
+      <div class="bar-ttl">주간 볼륨 (km)</div>
+      <div class="bar-chart" id="pg-bar-chart"></div>
+      <div style="display:flex;gap:3px;margin-top:6px;" id="pg-bar-lbls"></div>
+    </div>
+
+    <div class="pace-card">
+      <div class="pace-ttl">Threshold Pace 기록</div>
+      <div id="pace-entries"></div>
+      <div class="pace-inp-row">
+        <select class="pace-sel" id="pace-sel"></select>
+        <input class="pace-inp" id="pace-inp" type="text" placeholder="5:20" maxlength="5">
+        <button class="pace-add" id="pace-add">기록</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ GUIDE ══════════ -->
+<div class="screen" id="s-guide">
+  <div class="guide-screen">
+    <div class="race-hero-card">
+      <div class="rhc-badge">🎯 Race Day</div>
+      <div class="rhc-date">2026년 9월 13일 (일)</div>
+      <div class="rhc-loc">강화해변마라톤 10K</div>
+      <div class="rhc-dday" id="guide-dday">–</div>
+      <div class="rhc-dday-u">일 남음</div>
+      <div class="rhc-goal">🏆 목표 기록 39:00</div>
+    </div>
+
+    <div class="guide-sec">
+      <div class="guide-sec-ttl">Norwegian Method란?</div>
+      <div class="g-card">
+        <div class="g-card-ttl lime">이중 역치 훈련 (Double Threshold)</div>
+        <div class="g-card-body">같은 날 오전·오후로 역치 인터벌을 두 번 수행하는 것이 핵심. 강도는 낮게 유지하면서 역치 자극의 총량을 극대화합니다. 혈중 젖산 2~3 mmol/L 유지가 목표.</div>
+      </div>
+    </div>
+
+    <div class="guide-sec">
+      <div class="guide-sec-ttl">페이스 기준표</div>
+      <div class="g-card">
+        <table class="pace-tbl">
+          <tr><th>구간</th><th>페이스</th><th>느낌</th></tr>
+          <tr><td class="p-dim">Easy Run</td><td class="p-blue">6:00~6:30</td><td class="p-dim">대화 가능</td></tr>
+          <tr><td class="p-dim">Threshold 초반</td><td class="p-lime">5:20~5:25</td><td class="p-dim">편안한 노력</td></tr>
+          <tr><td class="p-dim">Threshold 중반</td><td class="p-lime">5:10~5:20</td><td class="p-dim">조절된 불편함</td></tr>
+          <tr><td class="p-dim">Threshold 후반</td><td class="p-lime">5:00~5:10</td><td class="p-dim">힘들지만 유지</td></tr>
+          <tr><td class="p-dim">Race Pace</td><td class="p-or">3:55~4:05</td><td class="p-dim">10K 경주 강도</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="guide-sec">
+      <div class="guide-sec-ttl">세션 유형 가이드</div>
+      <div class="g-card"><div class="g-card-ttl lime">🟢 Double Threshold (토)</div><div class="g-card-body">AM/PM으로 나눠 역치 인터벌 수행. 사이 4~6시간 휴식 필수. 젖산 2~3 mmol/L — "빠르지만 조절 가능"</div></div>
+      <div class="g-card"><div class="g-card-ttl blue">🔵 Single Threshold (화)</div><div class="g-card-body">인터벌 또는 연속 템포. 인터벌 간 조깅 회복 90초~2분. 이 세션이 잘 되면 레이스 페이스가 내려갑니다.</div></div>
+      <div class="g-card"><div class="g-card-ttl orange">🟠 Long Run (일)</div><div class="g-card-body">대부분 Easy (6:00~6:30). 후반부 일부를 Threshold로 마무리. 유산소 기반 핵심 세션.</div></div>
+      <div class="g-card"><div class="g-card-ttl gold">💤 Easy Days (월·수·목·금)</div><div class="g-card-body">Easy 조깅 또는 완전 휴식. 역치 자극은 지정된 날에만. Easy 날을 빠르게 달리면 전체 훈련이 무너집니다.</div></div>
+    </div>
+
+    <div class="guide-sec">
+      <div class="guide-sec-ttl">주의사항</div>
+      <div class="g-card">
+        <div class="g-card-body">
+          • Double: 젖산 2~3 mmol/L 유지 — 너무 빠르게 가지 않기<br><br>
+          • Easy 세션: 절대 쉽게. 회복이 훈련의 절반<br><br>
+          • 수면·영양·스트레칭은 훈련만큼 중요<br><br>
+          • 몸 상태 나쁘면 Easy 전환 또는 완전 휴식<br><br>
+          • Week 9 전후 10K Tune-up Race 강력 추천
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav">
+  <button class="nav-btn on" data-s="home" onclick="go('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>홈
+  </button>
+  <button class="nav-btn" data-s="progress" onclick="go('progress')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Progress
+  </button>
+  <button class="nav-btn" data-s="guide" onclick="go('guide')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>가이드
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════
+   DATA
+═══════════════════════════════════ */
+const RACE  = new Date('2026-09-13T09:00:00');
+const START = new Date('2026-06-16');
+
+function easy(id,day,dc,dist,note){
+  return {id,day,dc,type:'Easy Run',dist,isEasy:true,
+    details:[{lbl:'',body:note||`${dist} Easy 조깅. 대화 가능한 강도로.`,pace:'6:00~6:30',feel:'편안함'}]};
+}
+function rest(id,day,dc){
+  return {id,day,dc,type:'휴식 / Easy',dist:'0~8km',isRest:true,
+    details:[{lbl:'',body:'완전 휴식 또는 가벼운 산책. 회복에 집중.',pace:'–',feel:'완전 이완'}]};
+}
+
+const PLAN=[
+  {n:1,name:'Base 시작',dates:'6/16~6/22',km:48,type:'normal',sessions:[
+    easy('w1-mon','월','d-mon','8km','8km Easy 조깅. 훈련 첫 주 몸 적응.'),
+    {id:'w1-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold',dist:'~14km',
+      details:[{lbl:'',body:'3×8분 역치 인터벌. 회복 조깅 90초~2분. 워밍업 2km + 쿨다운 2km 포함.',pace:'5:20~5:25',feel:'RPE 6~7'}]},
+    easy('w1-wed','수','d-wed','8km','8km Easy. 전날 역치 후 회복.'),
+    easy('w1-thu','목','d-thu','8km','8km Easy 또는 휴식.'),
+    rest('w1-fri','금','d-fri'),
+    {id:'w1-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~16km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'4×5분 역치 인터벌 + Easy 조깅. 워밍업 2km 포함.',pace:'5:20~5:25',feel:'RPE 6~7'},
+        {lbl:'PM',body:'4×3분 역치 인터벌 + Easy 조깅. AM보다 가볍게.',pace:'5:20~5:25',feel:'RPE 6'}]},
+    {id:'w1-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'13km',
+      details:[{lbl:'',body:'13km — 처음 10km Easy, 마지막 3km Threshold.',pace:'5:20~5:25',feel:'Easy → 조절된 노력'}]}
+  ]},
+  {n:2,name:'볼륨 증가',dates:'6/23~6/29',km:53,type:'normal',sessions:[
+    easy('w2-mon','월','d-mon','9km','9km Easy 조깅. 활성 회복.'),
+    {id:'w2-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold',dist:'~15km',
+      details:[{lbl:'',body:'4×8분 역치 인터벌. 회복 2분. 워밍업+쿨다운 포함.',pace:'5:15~5:25',feel:'RPE 7'}]},
+    easy('w2-wed','수','d-wed','9km','9km Easy.'),
+    easy('w2-thu','목','d-thu','8km','8km Easy 또는 휴식.'),
+    rest('w2-fri','금','d-fri'),
+    {id:'w2-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~18km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'5×5분 역치 인터벌.',pace:'5:15~5:25',feel:'RPE 7'},
+        {lbl:'PM',body:'4×4분 역치 인터벌.',pace:'5:15~5:25',feel:'RPE 6~7'}]},
+    {id:'w2-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'14km',
+      details:[{lbl:'',body:'14km — 처음 10km Easy, 마지막 4km Threshold.',pace:'5:20~5:25',feel:'Easy → 역치'}]}
+  ]},
+  {n:3,name:'강도 진입',dates:'6/30~7/6',km:56,type:'normal',sessions:[
+    easy('w3-mon','월','d-mon','10km','10km Easy.'),
+    {id:'w3-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold (Tempo)',dist:'~16km',
+      details:[{lbl:'',body:'25분 Continuous Tempo — 끊지 않고 이어서. 워밍업 2km + 쿨다운 2km.',pace:'5:15~5:20',feel:'RPE 7~7.5'}]},
+    easy('w3-wed','수','d-wed','10km','10km Easy. 템포 후 충분한 회복.'),
+    easy('w3-thu','목','d-thu','8km','8km Easy 또는 휴식.'),
+    rest('w3-fri','금','d-fri'),
+    {id:'w3-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~18km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'5×6분 역치 인터벌.',pace:'5:15~5:20',feel:'RPE 7'},
+        {lbl:'PM',body:'5×3분 역치 인터벌.',pace:'5:15~5:20',feel:'RPE 6'}]},
+    {id:'w3-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'15km',
+      details:[{lbl:'',body:'15km — 마지막 4~5km Threshold.',pace:'5:15~5:20',feel:'Steady → 역치'}]}
+  ]},
+  {n:4,name:'💤 Recovery',dates:'7/7~7/13',km:43,type:'recovery',sessions:[
+    easy('w4-mon','월','d-mon','7km','7km Very Easy. 회복 주간.'),
+    {id:'w4-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold (여유)',dist:'~12km',
+      details:[{lbl:'',body:'3×7분 역치 인터벌. 여유롭게.',pace:'5:25~5:30',feel:'RPE 6'}]},
+    easy('w4-wed','수','d-wed','7km','7km Easy.'),
+    easy('w4-thu','목','d-thu','7km','7km Easy 또는 완전 휴식.'),
+    rest('w4-fri','금','d-fri'),
+    {id:'w4-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold (여유)',dist:'~14km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'4×4분 — 편안하게.',pace:'5:25~5:35',feel:'RPE 5~6'},
+        {lbl:'PM',body:'3×3분 — 가볍게.',pace:'5:25~5:35',feel:'RPE 5'}]},
+    {id:'w4-sun',day:'일',dc:'d-sun',type:'🟠 Long Run (Easy)',dist:'12km',
+      details:[{lbl:'',body:'12km 완전 Easy.',pace:'6:00~6:30',feel:'대화 가능'}]}
+  ]},
+  {n:5,name:'볼륨 빌드업',dates:'7/14~7/20',km:58,type:'normal',sessions:[
+    easy('w5-mon','월','d-mon','10km','10km Easy.'),
+    {id:'w5-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold',dist:'~16km',
+      details:[{lbl:'',body:'4×9분 역치 인터벌. 회복 2분.',pace:'5:10~5:20',feel:'RPE 7'}]},
+    easy('w5-wed','수','d-wed','10km','10km Easy.'),
+    easy('w5-thu','목','d-thu','8km','8km Easy.'),
+    rest('w5-fri','금','d-fri'),
+    {id:'w5-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~20km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'5×6분 역치 인터벌.',pace:'5:10~5:20',feel:'RPE 7'},
+        {lbl:'PM',body:'5×4분 역치 인터벌.',pace:'5:10~5:20',feel:'RPE 6~7'}]},
+    {id:'w5-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'15km',
+      details:[{lbl:'',body:'15km — 마지막 5km Threshold.',pace:'5:10~5:20',feel:'Easy → 역치'}]}
+  ]},
+  {n:6,name:'피크 빌드',dates:'7/21~7/27',km:61,type:'normal',sessions:[
+    easy('w6-mon','월','d-mon','10km','10km Easy.'),
+    {id:'w6-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold (Tempo)',dist:'~17km',
+      details:[{lbl:'',body:'28~30분 Continuous Tempo.',pace:'5:10~5:20',feel:'RPE 7.5'}]},
+    easy('w6-wed','수','d-wed','10km','10km Easy.'),
+    easy('w6-thu','목','d-thu','8km','8km Easy.'),
+    rest('w6-fri','금','d-fri'),
+    {id:'w6-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~21km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'6×5분 역치 인터벌.',pace:'5:10~5:20',feel:'RPE 7~7.5'},
+        {lbl:'PM',body:'5×4분 역치 인터벌.',pace:'5:10~5:20',feel:'RPE 7'}]},
+    {id:'w6-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'16km',
+      details:[{lbl:'',body:'16km — 마지막 5~6km Threshold.',pace:'5:10~5:20',feel:'Steady → 역치'}]}
+  ]},
+  {n:7,name:'피크 주',dates:'7/28~8/3',km:62,type:'normal',sessions:[
+    easy('w7-mon','월','d-mon','10km','10km Easy.'),
+    {id:'w7-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold',dist:'~18km',
+      details:[{lbl:'',body:'4×10분 역치 인터벌. 회복 2분.',pace:'5:05~5:15',feel:'RPE 7.5'}]},
+    easy('w7-wed','수','d-wed','10km','10km Easy.'),
+    easy('w7-thu','목','d-thu','8km','8km Easy.'),
+    rest('w7-fri','금','d-fri'),
+    {id:'w7-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~21km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'5×6분 역치 인터벌.',pace:'5:05~5:15',feel:'RPE 7.5'},
+        {lbl:'PM',body:'5×4분 역치 인터벌.',pace:'5:05~5:15',feel:'RPE 7'}]},
+    {id:'w7-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'16km',
+      details:[{lbl:'',body:'16km — 마지막 6km Threshold.',pace:'5:05~5:15',feel:'Strong Finish'}]}
+  ]},
+  {n:8,name:'💤 Recovery',dates:'8/4~8/10',km:47,type:'recovery',sessions:[
+    easy('w8-mon','월','d-mon','8km','8km Very Easy.'),
+    {id:'w8-tue',day:'화',dc:'d-tue',type:'🔵 Single Threshold (여유)',dist:'~13km',
+      details:[{lbl:'',body:'20~25분 여유로운 Tempo.',pace:'5:20~5:30',feel:'RPE 6~7'}]},
+    easy('w8-wed','수','d-wed','8km','8km Easy.'),
+    easy('w8-thu','목','d-thu','8km','8km Easy 또는 휴식.'),
+    rest('w8-fri','금','d-fri'),
+    {id:'w8-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold (회복)',dist:'~15km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'4×5분 여유로운 역치.',pace:'5:20~5:30',feel:'RPE 6'},
+        {lbl:'PM',body:'4×3분 가볍게.',pace:'5:20~5:30',feel:'RPE 5~6'}]},
+    {id:'w8-sun',day:'일',dc:'d-sun',type:'🟠 Long Run (Easy)',dist:'13km',
+      details:[{lbl:'',body:'13km 완전 Easy.',pace:'6:00~6:30',feel:'편안한 회복'}]}
+  ]},
+  {n:9,name:'⚡ Sharpening',dates:'8/11~8/17',km:60,type:'sharp',sessions:[
+    easy('w9-mon','월','d-mon','10km','10km Easy.'),
+    {id:'w9-tue',day:'화',dc:'d-tue',type:'🔵 Single + Race Pace',dist:'~17km',
+      details:[{lbl:'',body:'5×8분 역치 + 6×30초 레이스 페이스 스트라이드.',pace:'5:05~5:15 / 3:55~4:05',feel:'RPE 7.5 + 레이스 감각'}]},
+    easy('w9-wed','수','d-wed','10km','10km Easy.'),
+    easy('w9-thu','목','d-thu','8km','8km Easy. 주말 Tune-up Race 준비.'),
+    rest('w9-fri','금','d-fri'),
+    {id:'w9-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~20km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'6×5분 역치 인터벌.',pace:'5:05~5:15',feel:'RPE 7.5'},
+        {lbl:'PM',body:'5×4분 역치 인터벌.',pace:'5:05~5:15',feel:'RPE 7'}]},
+    {id:'w9-sun',day:'일',dc:'d-sun',type:'🟠 Long Run + Tune-up',dist:'15km',
+      details:[{lbl:'',body:'15km — 마지막 6~7km Threshold. 🏁 10K Tune-up Race 권장.',pace:'5:05~5:15',feel:'레이스 체력 테스트'}]}
+  ]},
+  {n:10,name:'레이스 페이스 통합',dates:'8/18~8/24',km:58,type:'normal',sessions:[
+    easy('w10-mon','월','d-mon','10km','10km Easy.'),
+    {id:'w10-tue',day:'화',dc:'d-tue',type:'🔵 Tempo + Race Pace',dist:'~16km',
+      details:[{lbl:'',body:'30분 Tempo + 8×1분 레이스 페이스 (회복 1분).',pace:'5:05~5:10 / 3:55~4:05',feel:'RPE 7.5 → 레이스 감각'}]},
+    easy('w10-wed','수','d-wed','10km','10km Easy.'),
+    easy('w10-thu','목','d-thu','8km','8km Easy.'),
+    rest('w10-fri','금','d-fri'),
+    {id:'w10-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~20km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'5×6분 역치 인터벌.',pace:'5:05~5:10',feel:'RPE 7.5'},
+        {lbl:'PM',body:'5×4분 역치 인터벌.',pace:'5:05~5:10',feel:'RPE 7'}]},
+    {id:'w10-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'14km',
+      details:[{lbl:'',body:'14km — 후반 Sharper.',pace:'5:00~5:10',feel:'강한 마무리'}]}
+  ]},
+  {n:11,name:'마지막 강도',dates:'8/25~8/31',km:55,type:'sharp',sessions:[
+    easy('w11-mon','월','d-mon','9km','9km Easy.'),
+    {id:'w11-tue',day:'화',dc:'d-tue',type:'🔵 Single + Race Pace',dist:'~15km',
+      details:[{lbl:'',body:'4×10분 역치 + 레이스 페이스 스트라이드.',pace:'5:00~5:10',feel:'RPE 8'}]},
+    easy('w11-wed','수','d-wed','9km','9km Easy.'),
+    easy('w11-thu','목','d-thu','8km','8km Easy.'),
+    rest('w11-fri','금','d-fri'),
+    {id:'w11-sat',day:'토',dc:'d-sat',type:'🟢 Double Threshold',dist:'~18km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'5×6분 역치 인터벌.',pace:'5:00~5:10',feel:'RPE 8'},
+        {lbl:'PM',body:'4×4분 역치 인터벌.',pace:'5:00~5:10',feel:'RPE 7'}]},
+    {id:'w11-sun',day:'일',dc:'d-sun',type:'🟠 Long Run',dist:'13km',
+      details:[{lbl:'',body:'13km — 마지막 5km 레이스 페이스 느낌.',pace:'4:00~4:10',feel:'레이스 시뮬레이션'}]}
+  ]},
+  {n:12,name:'🌙 Taper',dates:'9/1~9/7',km:40,type:'taper',sessions:[
+    easy('w12-mon','월','d-mon','7km','7km Very Easy. Taper 시작.'),
+    {id:'w12-tue',day:'화',dc:'d-tue',type:'🔵 Strides + Easy',dist:'~10km',
+      details:[{lbl:'',body:'Easy 조깅 8km + 6×100m 스트라이드.',pace:'5:20~5:25 strides',feel:'상쾌한 느낌'}]},
+    easy('w12-wed','수','d-wed','7km','7km Easy.'),
+    easy('w12-thu','목','d-thu','6km','6km Easy 또는 휴식.'),
+    rest('w12-fri','금','d-fri'),
+    {id:'w12-sat',day:'토',dc:'d-sat',type:'🟢 Light Double',dist:'~12km',isDouble:true,
+      details:[
+        {lbl:'AM',body:'4×4분 — 아주 가볍게.',pace:'5:15~5:25',feel:'RPE 5~6'},
+        {lbl:'PM',body:'3×3분 — 가벼운 활성화.',pace:'5:15~5:25',feel:'RPE 5'}]},
+    {id:'w12-sun',day:'일',dc:'d-sun',type:'🟠 Long Run (Easy)',dist:'10km',
+      details:[{lbl:'',body:'10km Easy — 피로 해소.',pace:'6:00~6:30',feel:'완전히 편안하게'}]}
+  ]},
+  {n:13,name:'🏁 Race Week',dates:'9/8~9/13',km:25,type:'race',sessions:[
+    easy('w13-mon','월','d-mon','5km','5km Very Easy. 탄수화물 로딩 시작.'),
+    easy('w13-tue','화','d-tue','5km+strides','5km Easy + 4×100m 스트라이드.'),
+    easy('w13-wed','수','d-wed','5km','5km Very Easy. 충분한 수분·수면.'),
+    easy('w13-thu','목','d-thu','3km','3km 가벼운 조깅 또는 완전 휴식.'),
+    rest('w13-fri','금','d-fri'),
+    {id:'w13-sat',day:'토',dc:'d-sat',type:'Easy / Light Double',dist:'~5km',
+      details:[{lbl:'',body:'아주 가벼운 Easy. 탄수화물 로딩 완료.',pace:'6:00~6:30',feel:'편안함 유지'}]},
+    {id:'w13-race',day:'9/13',dc:'d-race',type:'🏆 강화해변마라톤 10K',dist:'10km',
+      details:[{lbl:'',body:'목표 39:00 (3:54/km). 전반 4:00/km → 후반 3:48~3:50. 훈련을 믿을 것!',pace:'3:54/km avg',feel:'전력 질주 🔥'}]}
+  ]}
+];
+
+/* ═══════════════════════════════════
+   STATE
+═══════════════════════════════════ */
+const SK = 'kd10k_v3';
+let ST = JSON.parse(localStorage.getItem(SK)||'{}');
+if(!ST.checks) ST.checks={};
+if(!ST.notes)  ST.notes={};
+if(!ST.paces)  ST.paces=[];
+let curDetailWk = null;
+const save = ()=>localStorage.setItem(SK,JSON.stringify(ST));
+
+/* ═══════════════════════════════════
+   UTILS
+═══════════════════════════════════ */
+const dday = ()=>Math.max(0,Math.ceil((RACE-new Date())/86400000));
+const curWk = ()=>Math.min(Math.max(Math.floor((new Date()-START)/604800000)+1,1),13);
+function stats(){
+  const total=PLAN.reduce((a,w)=>a+w.sessions.length,0);
+  const done=Object.values(ST.checks).filter(Boolean).length;
+  let dbl=0,km=0,wksAll=0;
+  PLAN.forEach(w=>{
+    const wd=w.sessions.filter(s=>ST.checks[s.id]).length;
+    if(wd===w.sessions.length) wksAll++;
+    w.sessions.forEach(s=>{
+      if(ST.checks[s.id]){
+        if(s.isDouble) dbl++;
+        const m=s.dist.match(/(\d+)/); if(m) km+=parseInt(m[1]);
+      }
+    });
+  });
+  return {total,done,dbl,km,wksAll,pct:Math.round(done/total*100)};
+}
+let toastTm;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTm); toastTm=setTimeout(()=>t.classList.remove('on'),2000);
+}
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('s-'+name).classList.add('active');
+  document.querySelector(`.nav-btn[data-s="${name}"]`)?.classList.add('on');
+  if(name==='progress') renderProgress();
+  window.scrollTo(0,0);
+}
+
+/* ═══════════════════════════════════
+   HOME
+═══════════════════════════════════ */
+function renderHome(){
+  const d=dday(), w=curWk();
+  document.getElementById('hm-dday').textContent='D-'+d;
+  document.getElementById('hm-wk').textContent='W'+w;
+  document.getElementById('hm-wk-lbl').textContent=PLAN[w-1]?.name||'';
+  document.getElementById('guide-dday').textContent=d;
+
+  const {total,done,dbl,km,wksAll,pct}=stats();
+  document.getElementById('hm-pct').textContent=pct;
+  document.getElementById('hm-bar').style.width=pct+'%';
+  document.getElementById('hm-sess-txt').textContent=`${done}/${total} 세션 완료`;
+  document.getElementById('hm-done').textContent=done;
+  document.getElementById('hm-dbl').textContent=dbl;
+  document.getElementById('hm-wks').textContent=wksAll;
+
+  const list=document.getElementById('wk-list');
+  list.innerHTML='';
+  PLAN.forEach(wk=>{
+    const isCur=wk.n===w;
+    const wd=wk.sessions.filter(s=>ST.checks[s.id]).length;
+    const isAll=wd===wk.sessions.length;
+    const wpct=Math.round(wd/wk.sessions.length*100);
+    const tc=isAll?'wk-done':(isCur?'wk-cur':(wk.type==='recovery'?'wk-rec':wk.type==='taper'?'wk-tap':''));
+
+    let tag='';
+    if(isCur&&!isAll)             tag='<span class="wk-tag tag-cur">현재</span>';
+    else if(wk.type==='recovery') tag='<span class="wk-tag tag-rec">Recovery</span>';
+    else if(wk.type==='taper')    tag='<span class="wk-tag tag-tap">Taper</span>';
+    else if(wk.type==='race')     tag='<span class="wk-tag tag-race">Race Week</span>';
+    else if(wk.type==='sharp')    tag='<span class="wk-tag tag-shp">Sharpening</span>';
+
+    const R=17, C=2*Math.PI*R;
+    const off=C-(wpct/100)*C;
+    const rc=isAll?'var(--green)':isCur?'var(--lime)':wk.type==='recovery'?'var(--blue)':wk.type==='taper'?'var(--gold)':'var(--blue)';
+    const lc=isAll?'var(--green)':isCur?'#000':'var(--t2)';
+    const lb=isCur&&!isAll?'var(--lime)':'transparent';
+    const mbc=isAll?'var(--green)':isCur?'var(--lime)':'var(--blue)';
+
+    const card=document.createElement('div');
+    card.className='wk-card '+tc;
+    card.innerHTML=`
+      <div class="ring-w">
+        <svg viewBox="0 0 40 40" width="46" height="46">
+          <circle class="ring-bg" cx="20" cy="20" r="${R}"/>
+          <circle class="ring-fg" cx="20" cy="20" r="${R}" stroke="${rc}"
+            stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>
+        </svg>
+        <div class="ring-lbl" style="color:${lc};background:${lb};border-radius:50%;">W${wk.n}</div>
+      </div>
+      <div class="wk-info">
+        <div class="wk-name">${wk.name} ${tag}</div>
+        <div class="wk-dates">${wk.dates}</div>
+        <div class="wk-meta">
+          <span>~${wk.km}km</span>
+          <span style="color:var(--t3)">·</span>
+          <span style="color:${isAll?'var(--green)':isCur?'var(--lime)':'var(--t2)'};font-weight:${isAll||isCur?700:400}">${wd}/${wk.sessions.length} 세션</span>
+          <span style="font-size:10px;color:var(--t3)">${wpct}%</span>
+        </div>
+        <div class="mini-bar-wrap"><div class="mini-bar" style="width:${wpct}%;background:${mbc}"></div></div>
+      </div>
+      <svg class="chv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>`;
+    card.addEventListener('click',()=>openDetail(wk.n));
+    list.appendChild(card);
+  });
+}
+
+/* ═══════════════════════════════════
+   DETAIL
+═══════════════════════════════════ */
+function openDetail(n){
+  curDetailWk=n;
+  const wk=PLAN[n-1];
+  document.getElementById('dt-badge').textContent='WEEK '+wk.n;
+  document.getElementById('dt-title').textContent=wk.name;
+  document.getElementById('dt-meta').textContent='📅 '+wk.dates;
+  document.getElementById('dt-km').textContent=wk.km;
+
+  const wd=wk.sessions.filter(s=>ST.checks[s.id]).length;
+  const wpct=Math.round(wd/wk.sessions.length*100);
+  document.getElementById('dt-prog-txt').textContent=`${wd} / ${wk.sessions.length} 세션`;
+  document.getElementById('dt-prog-pct').textContent=wpct+'%';
+  document.getElementById('dt-prog-bar').style.width=wpct+'%';
+
+  const list=document.getElementById('sess-list');
+  list.innerHTML='';
+
+  wk.sessions.forEach(s=>{
+    const checked=!!ST.checks[s.id];
+    const card=document.createElement('div');
+    card.className='sess-card';
+
+    const badge=s.isDouble?'<span class="dbadge">Double</span>':
+                 (s.isRest||s.isEasy)?'<span class="ebadge">'+(s.isRest?'Rest':'Easy')+'</span>':'';
+
+    let body='';
+    s.details.forEach(d=>{
+      const chips=d.pace==='–'?'':d.pace.split('/').map(p=>`<span class="pace-chip">⏱ ${p.trim()}</span>`).join('');
+      const feel=d.feel&&d.feel!=='–'?`<span class="feel-chip">💪 ${d.feel}</span>`:'';
+      body+=`<div class="sess-detail">${d.lbl?`<strong>${d.lbl}：</strong>`:``}${d.body}<div class="sess-chips">${chips}${feel}</div></div>`;
+    });
+
+    card.innerHTML=`
+      <div class="sess-hd">
+        <div class="day-badge ${s.dc}">${s.day}</div>
+        <div class="sess-info">
+          <div class="sess-type">${s.type}${badge}</div>
+          <div class="sess-dist">${s.dist}</div>
+        </div>
+        <div class="chk-circle${checked?' on':''}" data-id="${s.id}">
+          ${checked?'<svg class="chk-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>':''}
+        </div>
+        <svg class="sess-chv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="sess-body">${body}</div>`;
+
+    card.querySelector('.sess-hd').addEventListener('click',e=>{
+      if(e.target.closest('.chk-circle')) return;
+      card.classList.toggle('open');
+    });
+    card.querySelector('.chk-circle').addEventListener('click',e=>{
+      e.stopPropagation();
+      ST.checks[s.id]=!ST.checks[s.id]; save();
+      const cc=card.querySelector('.chk-circle');
+      if(ST.checks[s.id]){
+        cc.classList.add('on');
+        cc.innerHTML='<svg class="chk-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+        toast('✅ 완료!');
+      } else { cc.classList.remove('on'); cc.innerHTML=''; }
+      renderHome();
+      // update detail progress bar inline
+      const wd2=PLAN[n-1].sessions.filter(s=>ST.checks[s.id]).length;
+      const wp2=Math.round(wd2/PLAN[n-1].sessions.length*100);
+      document.getElementById('dt-prog-txt').textContent=`${wd2} / ${PLAN[n-1].sessions.length} 세션`;
+      document.getElementById('dt-prog-pct').textContent=wp2+'%';
+      document.getElementById('dt-prog-bar').style.width=wp2+'%';
+    });
+
+    list.appendChild(card);
+  });
+
+  document.getElementById('notes-ta').value=ST.notes[n]||'';
+  document.getElementById('notes-save').onclick=()=>{
+    ST.notes[n]=document.getElementById('notes-ta').value; save(); toast('📝 저장됨');
+  };
+
+  go('detail');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+}
+
+document.getElementById('back-btn').addEventListener('click',()=>go('home'));
+
+/* ═══════════════════════════════════
+   PROGRESS
+═══════════════════════════════════ */
+function renderProgress(){
+  const {total,done,dbl,km,wksAll,pct}=stats();
+  const cw=curWk();
+
+  // Ring
+  const CIRC=2*Math.PI*42;
+  const off=CIRC-(pct/100)*CIRC;
+  const fg=document.getElementById('br-fg');
+  if(fg){ fg.style.strokeDasharray=CIRC; fg.style.strokeDashoffset=off; }
+  document.getElementById('br-pct').textContent=pct+'%';
+  document.getElementById('ri-done').textContent=`${done} / ${total}`;
+  document.getElementById('ri-dbl').textContent=`${dbl} / 13`;
+  document.getElementById('ri-km').textContent=`${km} km`;
+  document.getElementById('ri-wks').textContent=`${wksAll} / 13`;
+
+  // Heatmap
+  const DAYS=['월','화','수','목','금','토','일','9/13'];
+  const hg=document.getElementById('hm-grid');
+  hg.style.display='grid';
+  hg.style.gridTemplateColumns=`24px repeat(${PLAN.length},22px)`;
+  hg.style.gap='3px';
+  hg.innerHTML='';
+  // header row
+  const hdr=document.createElement('div');
+  hdr.className='hm-cell empty'; hg.appendChild(hdr);
+  PLAN.forEach(w=>{
+    const c=document.createElement('div');
+    c.className='hm-cell hm-hdr'; c.textContent='W'+w.n; hg.appendChild(c);
+  });
+  // data rows
+  DAYS.forEach(day=>{
+    const rl=document.createElement('div');
+    rl.className='hm-cell hm-hdr';
+    rl.style.cssText='font-size:8px;color:var(--t3);display:flex;align-items:center;justify-content:center;';
+    rl.textContent=day==='9/13'?'R':day; hg.appendChild(rl);
+    PLAN.forEach(w=>{
+      const s=w.sessions.find(s=>s.day===day);
+      const c=document.createElement('div');
+      c.className='hm-cell';
+      if(!s){ c.classList.add('empty'); }
+      else {
+        const isDone=!!ST.checks[s.id];
+        const isKey=s.isDouble||(!s.isEasy&&!s.isRest);
+        if(isDone) c.classList.add(isKey?'key-done':'easy-done');
+        else c.classList.add(isKey?'key-todo':'easy-todo');
+        c.title=`W${w.n} ${s.day}: ${s.type}`;
+        c.style.cursor='pointer';
+        c.addEventListener('click',()=>openDetail(w.n));
+      }
+      hg.appendChild(c);
+    });
+  });
+
+  // Bar chart
+  const maxKm=Math.max(...PLAN.map(w=>w.km));
+  const bc=document.getElementById('pg-bar-chart');
+  const bl=document.getElementById('pg-bar-lbls');
+  bc.innerHTML=bl.innerHTML='';
+  PLAN.forEach(w=>{
+    const h=Math.round(w.km/maxKm*76);
+    const isAll=w.sessions.filter(s=>ST.checks[s.id]).length===w.sessions.length;
+    const cl=isAll?'bd':(w.n===cw?'ba':(w.type==='recovery'?'br':w.type==='taper'?'bt':'bn'));
+    const bw=document.createElement('div'); bw.className='bar-w';
+    bw.innerHTML=`<div class="bar ${cl}" style="height:${h}px" title="W${w.n}: ${w.km}km"></div>`;
+    bc.appendChild(bw);
+    const lw=document.createElement('div'); lw.className='bar-w';
+    lw.innerHTML=`<div class="bar-lbl">W${w.n}</div>`; bl.appendChild(lw);
+  });
+
+  // Pace
+  const pe=document.getElementById('pace-entries');
+  pe.innerHTML='';
+  if(!ST.paces.length){
+    pe.innerHTML='<div style="font-size:13px;color:var(--t3);padding:8px 0;">아직 기록이 없습니다.</div>';
+  } else {
+    const ts=p=>{const[m,s]=p.split(':').map(Number);return m*60+(s||0);};
+    const sorted=[...ST.paces].sort((a,b)=>a.week-b.week);
+    const secs=sorted.map(e=>ts(e.pace));
+    const mx=Math.max(...secs), mn=Math.min(...secs);
+    sorted.forEach(e=>{
+      const sc=ts(e.pace);
+      const p=mx===mn?100:Math.round(100-((sc-mn)/(mx-mn))*70);
+      const row=document.createElement('div'); row.className='pt-row';
+      row.innerHTML=`<div class="pt-wk">W${e.week}</div><div class="pt-bar"><div class="pt-fill" style="width:${p}%"></div></div><div class="pt-val">${e.pace}</div>`;
+      pe.appendChild(row);
+    });
+  }
+
+  const sel=document.getElementById('pace-sel');
+  sel.innerHTML='<option value="">주차 선택</option>';
+  PLAN.forEach(w=>sel.innerHTML+=`<option value="${w.n}">W${w.n} (${w.dates})</option>`);
+  document.getElementById('pace-add').onclick=()=>{
+    const wk=parseInt(document.getElementById('pace-sel').value);
+    const pc=document.getElementById('pace-inp').value.trim();
+    if(!wk||!pc.match(/^\d:\d{2}$/)){toast('⚠️ 주차와 페이스(5:20)를 입력');return;}
+    const ei=ST.paces.findIndex(p=>p.week===wk);
+    if(ei>=0) ST.paces[ei].pace=pc; else ST.paces.push({week:wk,pace:pc});
+    save(); document.getElementById('pace-inp').value=''; renderProgress(); toast('📈 기록됨');
+  };
+}
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+renderHome();
+</script>
+</body>
+</html>
